@@ -1,0 +1,189 @@
+/*
+mixed_form_demo.tcss
+====================
+Generated: 2025-09-17.1213
+Updated: 2025-09-17.1223
+Purpose: External TCSS styling for Mixed Form Demo
+
+This file contains all styling for the Mixed Form Demo, extracted from the Python file
+to improve maintainability and fix LabeledSelect display issues.
+
+KEY FIXES:
+- Removed conflicting ID-specific rules for #country and #gender
+- Standardized LabeledSelect styling across all instances
+- Maintained blue/white professional theme
+- Ensured component styling consistency
+- Added SelectCurrent and SelectOverlay styling for better control
+*/
+
+/* Reset global margins and padding */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* Main container styling */
+#main-container {
+    width: 70%;
+    height: auto;
+    border: heavy #60a5fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Form section layout */
+#form-section {
+    height: 1fr;
+    margin: 0;
+    padding: 0;
+}
+
+/* Button section layout - moved to bottom */
+#button-section {
+    margin: 1 0;
+    padding: 1;
+    height: 6;
+    align: left bottom;
+    dock: bottom;
+}
+
+/* Button styling */
+Button {
+    align: left top;
+    margin: 0 1;
+    padding: 0 1;
+    height: 3;
+    min-width: 12;
+}
+
+/* LabeledInput validation states - CRITICAL FOR PROPER VALIDATION DISPLAY */
+LabeledInput {
+    border: solid #60a5fa;  /* Blue neutral state */
+    margin: 1 0;
+    padding: 0 1;
+}
+
+LabeledInput:focus {
+    border: solid #3b82f6;  /* Darker blue when focused */
+}
+
+LabeledInput.-valid {
+    border: solid #34d399 !important;  /* Green for valid state */
+}
+
+LabeledInput.-invalid {
+    border: solid #f87171 !important;  /* Red for invalid state */
+}
+
+LabeledInput.-disabled {
+    border: solid #d1d5db;
+    opacity: 0.6;
+}
+
+Button.-primary {
+    background: #3b82f6;
+    color: white;
+}
+
+Button.-primary:hover {
+    background: #60a5fa;
+}
+
+Button.-secondary {
+    background: #9ca3af;
+    color: white;
+}
+
+Button.-secondary:hover {
+    background: #6b7280;
+}
+
+/* Consistent LabeledSelect styling - removed ID-specific overrides */
+LabeledSelect {
+    height: 5;
+    margin: 0 0;
+    padding: 0;
+}
+
+/* Select widget internal components styling */
+SelectCurrent {
+    margin: 0;
+    padding: 0;
+}
+
+SelectOverlay {
+    offset: 0 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* LabeledSwitch styling for proper alignment */
+LabeledSwitch {
+    height: auto;
+    margin: 0 0;
+    padding: 0;
+    border: solid #60a5fa;
+    align: left middle;
+}
+
+LabeledSwitch > Static {
+    content-align: left middle;
+    margin-right: 2;
+    height: 3;
+    align: left middle;
+}
+
+LabeledSwitch > Switch {
+    align: left middle;
+}
+
+/* Improve switch visibility */
+Switch {
+    background: #047857;  /* Same dark green track as ON state */
+    width: 6;             /* Widened by 2 (from default ~6 to 8) */
+    border: none;         /* Add border like standard Textual switches */
+    padding: 1;           /* Add padding like standard Textual switches */
+}
+
+Switch:focus {
+    background: #047857;  /* Keep same dark green when focused in OFF state */
+}
+
+/* Light grey slider on left, black hole on right for OFF state */
+Switch > .switch--slider {
+    background: black;        /* Black hole on the RIGHT */
+    color: #9ca3af;          /* Darker grey slider on the LEFT */
+}
+
+Switch:focus > .switch--slider {
+    background: black;        /* Black hole on RIGHT when focused */
+    color: #6b7280;          /* Even darker grey slider on LEFT when focused */
+}
+
+Switch.-on {
+    background: #047857;  /* Exact same dark green track as OFF state */
+}
+
+Switch.-on:focus {
+    background: #047857;  /* Same dark green as OFF state (not darker) */
+}
+
+/* Flip the colors: black hole on left, bright green slider on right for ON state */
+Switch.-on > .switch--slider {
+    background: black;    /* Black hole on the left (where slider moved FROM) */
+    color: #34d399;       /* Brighter green slider on the right (current position) */
+}
+
+Switch.-on:focus > .switch--slider {
+    background: black;    /* Keep black hole on left when focused */
+    color: #22c55e;       /* Even brighter green slider on right when focused */
+}
+
+/* Output section styling - hidden */
+#output-section {
+    display: none;
+    border: solid #9ca3af;
+    padding: 1;
+    margin: 1 0;
+    min-height: 6;
+}

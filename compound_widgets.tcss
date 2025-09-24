@@ -1,0 +1,333 @@
+/*
+compound_widgets.tcss
+=====================
+Generated: 2025-09-23.1845
+Purpose: Common styling for all compound widgets
+
+This file provides consistent styling across all compound widget demos:
+- LabeledInput, LabeledSelect, LabeledSwitch, LabeledTextArea, LabeledReadOnly
+- Standard validation color scheme (blue, green, red)
+- Switch styling with intuitive LEFT=OFF, RIGHT=ON behavior
+- Button styling with primary/secondary variants
+
+USAGE:
+- Import this file in any demo: CSS_PATH = "compound_widgets.tcss"
+- All compound widgets will have consistent appearance
+- No need to duplicate styling across demos
+*/
+
+/* Reset global margins and padding */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* ====================================================================
+   EMBEDDED LABEL WIDGET STYLING
+   All compound widgets use consistent embedded label design
+   ================================================================== */
+
+/* LabeledInput validation states */
+LabeledInput {
+    border: solid #60a5fa;  /* Blue neutral state */
+    margin: 0 0 1 0;
+    padding: 0 1;
+}
+
+LabeledInput:focus-within {
+    border: solid #3b82f6;  /* Darker blue when focused */
+}
+
+LabeledInput.-valid {
+    border: solid #34d399 !important;  /* Green for valid state */
+}
+
+LabeledInput.-invalid {
+    border: solid #f87171 !important;  /* Red for invalid state */
+}
+
+LabeledInput.-disabled {
+    border: solid #d1d5db;
+    opacity: 0.6;
+}
+
+/* LabeledSelect styling */
+LabeledSelect {
+    height: 5;
+    margin: 0 0 1 0;
+    padding: 0;
+    border: solid #60a5fa;
+}
+
+LabeledSelect:focus-within {
+    border: solid #3b82f6;
+}
+
+/* Select widget internal components styling */
+SelectCurrent {
+    margin: 0;
+    padding: 0;
+}
+
+ SelectOverlay {
+    offset: 0 -6;
+     margin: 0;
+     padding: 0;
+ }
+
+/* LabeledTextArea styling */
+LabeledTextArea {
+    height: 5;              /* Height for 2-3 input lines */
+    margin: 0 0 1 0;
+    padding: 0;
+    border: solid #60a5fa;  /* Blue neutral state */
+}
+
+LabeledTextArea:focus-within {
+    border: solid #3b82f6;  /* Darker blue when focused */
+}
+
+LabeledTextArea.-valid {
+    border: solid #34d399 !important;  /* Green for valid state */
+}
+
+LabeledTextArea.-invalid {
+    border: solid #f87171 !important;  /* Red for invalid state */
+}
+
+LabeledTextArea.-disabled {
+    border: solid #d1d5db;
+    opacity: 0.6;
+}
+
+/* LabeledReadOnly styling */
+LabeledReadOnly {
+    height: auto;
+    min-height: 3;
+    margin: 0 0 1 0;
+    padding: 0;
+    border: solid #d1d5db;  /* Light grey border */
+    background: transparent; /* Transparent background for dark theme */
+}
+
+LabeledReadOnly .readonly-content {
+    width: 100%;
+    height: auto;
+    padding: 0 1;
+    content-align: left top;
+    color: white;            /* White text for dark background */
+    background: transparent;
+}
+
+/* LabeledSwitch styling - separate label design for usability */
+LabeledSwitch {
+    height: 7;
+    width: 1fr;
+    margin: 0 0;
+    padding: 0;
+    border: solid #60a5fa;
+    align: left middle;
+}
+
+LabeledSwitch > Static {
+    margin-right: 2;
+    height: 3;
+    align: left middle;
+}
+
+LabeledSwitch > Switch {
+    width: 8;
+    margin: 0;
+    padding: 0 1;
+}
+
+/* Horizontal container for switches */
+Horizontal {
+    height: auto;
+    min-height: 7;
+    margin: 0 0;
+}
+
+/* ====================================================================
+   SWITCH STYLING - Intuitive LEFT=OFF, RIGHT=ON behavior
+   ================================================================== */
+
+/* Custom Switch styling with dark green track */
+Switch {
+    background: #047857;  /* Dark green track for both ON and OFF states */
+	width: 10;             /* Proper width for good proportions */
+}
+
+Switch:focus {
+    background: #047857;  /* Keep same dark green when focused in OFF state */
+}
+
+/* Light grey slider on left, black hole on right for OFF state */
+Switch > .switch--slider {
+    background: black;        /* Black hole on the RIGHT */
+    color: #9ca3af;          /* Darker grey slider on the LEFT */
+}
+
+Switch:focus > .switch--slider {
+    background: black;        /* Black hole on RIGHT when focused */
+    color: #6b7280;          /* Even darker grey slider on LEFT when focused */
+}
+
+Switch.-on {
+    background: #047857;  /* Exact same dark green track as OFF state */
+}
+
+Switch.-on:focus {
+    background: #047857;  /* Same dark green as OFF state (not darker) */
+}
+
+/* Flip the colors: black hole on left, bright green slider on right for ON state */
+Switch.-on > .switch--slider {
+    background: black;    /* Black hole on the left (where slider moved FROM) */
+    color: #34d399;       /* Brighter green slider on the right (current position) */
+}
+
+Switch.-on:focus > .switch--slider {
+    background: black;    /* Keep black hole on left when focused */
+    color: #22c55e;       /* Even brighter green slider on right when focused */
+}
+
+/* ====================================================================
+   BUTTON STYLING - Primary and secondary variants
+   ================================================================== */
+
+Button {
+    align: left top;
+    margin: 0 1;
+    padding: 0 0;
+    height: 3;
+    min-width: 12;
+}
+
+Button.-primary {
+    background: #3b82f6;
+    color: white;
+}
+
+Button.-primary:hover {
+    background: #60a5fa;
+}
+
+Button.-secondary {
+    background: #9ca3af;
+    color: white;
+}
+
+Button.-secondary:hover {
+    background: #6b7280;
+}
+
+Button.-default {
+    background: #9ca3af;
+    color: white;
+}
+
+Button.-default:hover {
+    background: #6b7280;
+}
+
+/* ====================================================================
+   SWITCH WIDGETS - LabeledSwitch and LabeledGroupSwitch
+   ================================================================== */
+
+/* Individual LabeledSwitch - border title with centered switch */
+LabeledSwitch {
+    height: auto;
+    max-width: 30;
+    align: center middle;
+    content-align: center middle;
+    padding: 1;
+    margin: 0 0 1 0;
+    border: solid #60a5fa;
+    border-title-align: left;
+}
+
+LabeledSwitch > Switch {
+    width: auto;
+    margin: 0;
+}
+
+/* Grouped switches container */
+LabeledGroupSwitch {
+    height: auto;
+    border: solid #60a5fa;
+    border-title-align: left;
+    padding: 1;
+    margin: 0 0 1 0;
+}
+
+/* Individual switch rows within groups */
+SwitchRow {
+    height: auto;
+    align: left middle;
+    padding: 0 1;
+    margin: 0;
+}
+
+SwitchRow > Switch {
+    width: auto;
+    margin-right: 2;
+}
+
+SwitchRow > Static {
+    width: auto;
+    content-align: left middle;
+    margin: 0;
+}
+
+/* ====================================================================
+   SECTION HEADERS
+   ================================================================== */
+
+.section-header {
+    color: orange;
+    text-style: bold;
+    margin: 1 0 0 0;
+    padding: 0 1;
+}
+
+/* ====================================================================
+   CONTAINER LAYOUTS - Main form containers and sections
+   ================================================================== */
+
+/* Instructions container - fixed at top, non-scrollable */
+#instructions-container {
+    width: 80%;
+    height: auto;
+    border: heavy #60a5fa;
+    margin: 1;
+    padding: 1;
+    dock: top;
+}
+
+/* Main container styling - flexible for both demos */
+#main-container {
+    width: 80%;
+    height: 100%;
+    border: heavy #60a5fa;
+    margin: 0;
+    padding: 0 1 0 1;
+}
+
+/* Form section layout - with scrolling support */
+#form-section {
+	overflow-y: auto;  /* Allow scrolling if content exceeds height */
+}
+
+/* Button section layout - docked to bottom */
+#button-section {
+    dock: bottom;
+    max-height: 5;
+	align-horizontal: center;
+	margin: 0;
+	padding: 0;
+#    background: dodgerblue;
+#    background: transparent;
+    background: #60a5fa;
+    border-top: heavy #60a5fa;
+}
