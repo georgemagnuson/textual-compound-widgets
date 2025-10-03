@@ -27,6 +27,7 @@ USAGE:
 from textual.widgets import Static
 from textual.containers import Container
 from textual.reactive import reactive
+from .sanitizer import sanitize_for_readonly_widget
 
 
 class LabeledReadOnly(Container):
@@ -41,27 +42,7 @@ class LabeledReadOnly(Container):
     # Reactive attributes
     label = reactive("")
     value = reactive("")
-    
-    # Light grey theme CSS for read-only appearance
-    DEFAULT_CSS = """
-    LabeledReadOnly {
-        height: 3;
-        margin: 1 0;
-        padding: 0;
-        border: solid #d1d5db;  /* Light grey border */
-        background: #f9fafb;    /* Very light grey background */
-    }
-    
-    LabeledReadOnly .readonly-content {
-        width: 100%;
-        height: 100%;
-        padding: 0 1;
-        content-align: left middle;
-        color: #6b7280;         /* Medium grey text */
-        background: transparent;
-    }
-    """
-    
+
     def __init__(
         self,
         label: str = "",
@@ -119,11 +100,32 @@ class LabeledReadOnly(Container):
     def set_value(self, value: str) -> None:
         """Set the display value."""
         self.value = str(value)
-    
-    def get_value(self) -> str:
-        """Get the current display value."""
-        return str(self.value)
-    
+
+    def get_value(self, sanitized: bool = True) -> str:
+        """
+        Get the current display value with optional automatic sanitization.
+
+        Args:
+            sanitized: If True (default), sanitize the value to remove dangerous characters.
+                      If False, return the raw value.
+
+        Returns:
+            The display value, sanitized by default for security.
+
+        Example:
+            # Get sanitized value (recommended)
+            clean_value = widget.get_value()
+
+            # Get raw value if needed
+            raw_value = widget.get_value(sanitized=False)
+        """
+        raw_value = str(self.value)
+
+        if sanitized:
+            return sanitize_for_readonly_widget(raw_value)
+
+        return raw_value
+
     def set_label(self, label: str) -> None:
         """Set the label text (border title)."""
         self.label = label

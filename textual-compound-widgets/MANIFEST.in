@@ -1,0 +1,11 @@
+include README.md
+include requirements.txt
+include LICENSE
+recursive-include textual_compound_widgets/styles *.tcss
+recursive-include textual_compound_widgets *.py
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude .DS_Store
+prune tests*
+prune demos*  
+prune examples*

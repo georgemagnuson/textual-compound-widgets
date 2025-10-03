@@ -44,6 +44,7 @@ USAGE:
 from textual.widgets import Input
 from textual.reactive import reactive
 from textual import on
+from .sanitizer import sanitize_for_input_widget
 
 
 class LabeledInput(Input):
@@ -57,33 +58,7 @@ class LabeledInput(Input):
     
     # Reactive attribute for the label
     label = reactive("")
-    
-    # Blue/white theme CSS
-    DEFAULT_CSS = """
-    LabeledInput {
-        border: solid #60a5fa;
-        margin: 1 0;
-        padding: 0 1;
-    }
-    
-    LabeledInput:focus {
-        border: solid #3b82f6;
-    }
-    
-    LabeledInput.-valid {
-        border: solid #34d399;
-    }
-    
-    LabeledInput.-invalid {
-        border: solid #f87171;
-    }
-    
-    LabeledInput.-disabled {
-        border: solid #d1d5db;
-        opacity: 0.6;
-    }
-    """
-    
+
     def __init__(
         self,
         label: str = "",
@@ -361,7 +336,7 @@ class LabeledInput(Input):
         # Use component classes approach - same logic as _validate_field but don't change visual state
         has_actual_content = self.has_actual_user_content()
         is_truly_empty = not has_actual_content
-        
+
         if is_truly_empty and self._is_required:
             return False
         elif is_truly_empty and not self._is_required:
@@ -370,3 +345,26 @@ class LabeledInput(Input):
             # Check with custom validation rules
             is_valid, _ = self._validate_with_custom_rules()
             return is_valid
+
+    def get_value(self, sanitized: bool = True) -> str:
+        """
+        Get the input value with optional automatic sanitization.
+
+        Args:
+            sanitized: If True (default), sanitize the value to remove dangerous characters.
+                      If False, return the raw value.
+
+        Returns:
+            The input value, sanitized by default for security.
+
+        Example:
+            # Get sanitized value (recommended)
+            clean_value = widget.get_value()
+
+            # Get raw value if needed
+            raw_value = widget.get_value(sanitized=False)
+        """
+        raw_value = self.value
+        if sanitized:
+            return sanitize_for_input_widget(raw_value)
+        return raw_value

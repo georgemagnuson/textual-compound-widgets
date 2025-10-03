@@ -29,6 +29,7 @@ from typing import Generic, TypeVar, Iterable, Union
 from rich.console import RenderableType
 from textual.widgets import Select
 from textual.reactive import reactive
+from .sanitizer import sanitize_for_input_widget
 
 # Type variable for Select values
 SelectType = TypeVar("SelectType")
@@ -45,35 +46,7 @@ class LabeledSelect(Select[SelectType], Generic[SelectType]):
     
     # Reactive attribute for the label
     label = reactive("")
-    
-    # Blue/white theme CSS matching LabeledInput
-    DEFAULT_CSS = """
-    LabeledSelect {
-        border: solid #60a5fa;
-        margin: 1 0;
-        padding: 1;
-        height: 3;
-        min-height: 3;
-    }
-    
-    LabeledSelect:focus {
-        border: solid #3b82f6;
-    }
-    
-    LabeledSelect.-valid {
-        border: solid #34d399;
-    }
-    
-    LabeledSelect.-invalid {
-        border: solid #f87171;
-    }
-    
-    LabeledSelect.-disabled {
-        border: solid #d1d5db;
-        opacity: 0.6;
-    }
-    """
-    
+
     def __init__(
         self,
         label: str = "",
@@ -260,9 +233,35 @@ class LabeledSelect(Select[SelectType], Generic[SelectType]):
     def set_options_from_dict(self, options_dict: dict) -> None:
         """
         Set options from a dictionary where keys are values and values are display text.
-        
+
         Args:
             options_dict: Dictionary mapping values to display text
         """
         options = [(display_text, value) for value, display_text in options_dict.items()]
         self.set_options(options)
+
+    def get_value(self, sanitized: bool = True) -> SelectType:
+        """
+        Get the selected value with optional automatic sanitization.
+
+        Args:
+            sanitized: If True (default), sanitize string values to remove dangerous characters.
+                      If False, return the raw value.
+
+        Returns:
+            The selected value, sanitized by default if it's a string.
+
+        Example:
+            # Get sanitized value (recommended)
+            clean_value = widget.get_value()
+
+            # Get raw value if needed
+            raw_value = widget.get_value(sanitized=False)
+        """
+        raw_value = self.value
+
+        # Only sanitize if it's a string and sanitized=True
+        if sanitized and isinstance(raw_value, str):
+            return sanitize_for_input_widget(raw_value)
+
+        return raw_value

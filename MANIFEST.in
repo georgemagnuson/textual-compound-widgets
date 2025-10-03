@@ -1,0 +1,5 @@
+include compound_widgets.tcss
+include README.md
+include LICENSE
+recursive-include components *.py *.md *.tcss
+recursive-include validation *.py

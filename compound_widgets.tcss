@@ -1,132 +1,200 @@
 /*
-compound_widgets.tcss
-=====================
-Generated: 2025-09-23.1845
-Purpose: Common styling for all compound widgets
+compound_widgets_custom.tcss
+=============================
+Generated: 2025-09-25.1915
+Purpose: Customizable styling with Textual CSS variables for compound widgets
 
-This file provides consistent styling across all compound widget demos:
-- LabeledInput, LabeledSelect, LabeledSwitch, LabeledTextArea, LabeledReadOnly
-- Standard validation color scheme (blue, green, red)
-- Switch styling with intuitive LEFT=OFF, RIGHT=ON behavior
-- Button styling with primary/secondary variants
+This file provides the same functionality as compound_widgets.tcss but with
+variables at the top for easy customization. Change colors, borders, and
+spacing in one place and it cascades throughout all widgets.
 
 USAGE:
-- Import this file in any demo: CSS_PATH = "compound_widgets.tcss"
-- All compound widgets will have consistent appearance
-- No need to duplicate styling across demos
+- Import this file in your demo: CSS_PATH = "compound_widgets_custom.tcss"
+- Customize variables in the section below
+- All compound widgets will reflect your custom theme
+
+CUSTOMIZATION:
+Simply change the variable values below to customize colors, borders, 
+spacing, and other visual properties across ALL compound widgets.
+
+TEXTUAL VARIABLE SYNTAX:
+Variables are defined with: $variable-name: value;
+Used with: property: $variable-name;
 */
 
-/* Reset global margins and padding */
+/* ====================================================================
+   CSS VARIABLES - Customize your theme here
+   ================================================================== */
+
+/* Border Colors - Change these to customize widget borders */
+$border-default: #60a5fa;        /* Blue - default border for editable widgets */
+$border-focus: #60a5fa;          /* Blue - focused state */
+$border-valid: #10b981;          /* Green - valid state */
+$border-invalid: #ef4444;        /* Red - invalid state */
+$border-readonly: #d1d5db;       /* Light grey - read-only widgets */
+
+/* Background Colors */
+$bg-transparent: transparent;
+$bg-primary: #60a5fa;           /* Blue - primary buttons */
+$bg-secondary: #6b7280;         /* Grey - secondary buttons */
+
+/* Text Colors */
+$text-primary: white;
+$text-label: white;
+$text-placeholder: #9ca3af;
+$text-readonly: #9ca3af;           /* Light grey - read-only text */
+
+/* Section Headers */
+$header-color: #fb923c;         /* Orange - section headers */
+$header-bg: transparent;
+
+/* Widget Dimensions */
+$widget-height: 3;
+$select-height: 5;              /* Taller for dropdown visibility */
+$widget-margin: 0 0 0 0;
+$widget-padding: 0;
+$input-padding: 0 1;
+
+/* Switch Colors */
+$switch-off-bg: #6b7280;        /* Grey - switch OFF */
+$switch-on-bg: #10b981;         /* Green - switch ON */
+$switch-off-fg: white;
+$switch-on-fg: white;
+
+/* ====================================================================
+   GLOBAL RESET
+   ================================================================== */
+
 * {
     margin: 0;
     padding: 0;
 }
 
 /* ====================================================================
-   EMBEDDED LABEL WIDGET STYLING
-   All compound widgets use consistent embedded label design
+   LABELLEDINPUT WIDGET - Text input with embedded label
    ================================================================== */
 
-/* LabeledInput validation states */
 LabeledInput {
-    border: solid #60a5fa;  /* Blue neutral state */
-    margin: 0 0 1 0;
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
     padding: 0 1;
+    content-align: left middle;
+    text-wrap: wrap;
 }
 
-LabeledInput:focus-within {
-    border: solid #3b82f6;  /* Darker blue when focused */
-}
-
-LabeledInput.-valid {
-    border: solid #34d399 !important;  /* Green for valid state */
+LabeledInput:focus {
+    border: solid $border-focus;
 }
 
 LabeledInput.-invalid {
-    border: solid #f87171 !important;  /* Red for invalid state */
+    border: solid $border-invalid;
 }
 
-LabeledInput.-disabled {
-    border: solid #d1d5db;
-    opacity: 0.6;
+LabeledInput.-valid {
+    border: solid $border-valid;
 }
 
-/* LabeledSelect styling */
-LabeledSelect {
-    height: 5;
-    margin: 0 0 1 0;
-    padding: 0;
-    border: solid #60a5fa;
-}
+/* ====================================================================
+   LABELEDREADONLY WIDGET - Read-only display with embedded label
+   ================================================================== */
 
-LabeledSelect:focus-within {
-    border: solid #3b82f6;
-}
-
-/* Select widget internal components styling */
-SelectCurrent {
-    margin: 0;
-    padding: 0;
-}
-
- SelectOverlay {
-    offset: 0 -6;
-     margin: 0;
-     padding: 0;
- }
-
-/* LabeledTextArea styling */
-LabeledTextArea {
-    height: 5;              /* Height for 2-3 input lines */
-    margin: 0 0 1 0;
-    padding: 0;
-    border: solid #60a5fa;  /* Blue neutral state */
-}
-
-LabeledTextArea:focus-within {
-    border: solid #3b82f6;  /* Darker blue when focused */
-}
-
-LabeledTextArea.-valid {
-    border: solid #34d399 !important;  /* Green for valid state */
-}
-
-LabeledTextArea.-invalid {
-    border: solid #f87171 !important;  /* Red for invalid state */
-}
-
-LabeledTextArea.-disabled {
-    border: solid #d1d5db;
-    opacity: 0.6;
-}
-
-/* LabeledReadOnly styling */
 LabeledReadOnly {
+    width: 1fr;
     height: auto;
-    min-height: 3;
-    margin: 0 0 1 0;
-    padding: 0;
-    border: solid #d1d5db;  /* Light grey border */
-    background: transparent; /* Transparent background for dark theme */
+    min-height: $widget-height;
+    margin: $widget-margin;
+    padding: $widget-padding;
+    border: solid $border-readonly;
+    background: $bg-transparent;
 }
 
 LabeledReadOnly .readonly-content {
     width: 100%;
     height: auto;
-    padding: 0 1;
+    padding: $input-padding;
     content-align: left top;
-    color: white;            /* White text for dark background */
-    background: transparent;
+    color: $text-readonly;
+    background: $bg-transparent;
 }
 
-/* LabeledSwitch styling - separate label design for usability */
-LabeledSwitch {
-    height: 7;
+/* ====================================================================
+   LABELEDREADONLYAREA WIDGET - Scrollable read-only with embedded label
+   ================================================================== */
+
+LabeledReadOnlyArea {
+    width: 100%;
+    height: auto;
+    min-height: 3;
+    max-height: 10;
+    margin: $widget-margin;
+    padding: $widget-padding;
+    border: solid $border-readonly;
+    background: $bg-transparent;
+}
+
+LabeledReadOnlyArea .readonly-area-content {
+    width: 100%;
+    padding: $input-padding;
+    color: $text-readonly;
+    background: $bg-transparent;
+}
+
+/* ====================================================================
+   LABELEDSELECT WIDGET - Dropdown with embedded label
+   ================================================================== */
+
+LabeledSelect {
     width: 1fr;
-    margin: 0 0;
+    height: auto;
+    min-height: $select-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: $widget-padding;
+}
+
+LabeledSelect:focus-within {
+    border: solid $border-focus;
+}
+
+LabeledSelect.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledSelect.-valid {
+    border: solid $border-valid;
+}
+
+LabeledSelect Select {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: $bg-transparent;
+    padding: $input-padding;
+    color: $text-primary;
+}
+
+LabeledSelect Select:focus {
+    border: none;
+}
+
+/* ====================================================================
+   LABELEDSWITCH WIDGET - Individual switch with embedded label
+   ================================================================== */
+
+LabeledSwitch {
+    width: 1fr;
+    min-width: 14;
+    height: 3;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
     padding: 0;
-    border: solid #60a5fa;
-    align: left middle;
+    align: center middle;
 }
 
 LabeledSwitch > Static {
@@ -137,197 +205,550 @@ LabeledSwitch > Static {
 
 LabeledSwitch > Switch {
     width: 8;
+    height: 3;
     margin: 0;
     padding: 0 1;
+    background: $switch-off-bg;
 }
 
-/* Horizontal container for switches */
-Horizontal {
-    height: auto;
-    min-height: 7;
-    margin: 0 0;
+LabeledSwitch > Switch > .switch--slider {
+    color: #064e3b;
 }
 
-/* ====================================================================
-   SWITCH STYLING - Intuitive LEFT=OFF, RIGHT=ON behavior
-   ================================================================== */
-
-/* Custom Switch styling with dark green track */
-Switch {
-    background: #047857;  /* Dark green track for both ON and OFF states */
-	width: 10;             /* Proper width for good proportions */
+LabeledSwitch > Switch.-on {
+    background: $switch-on-bg;
 }
 
-Switch:focus {
-    background: #047857;  /* Keep same dark green when focused in OFF state */
-}
-
-/* Light grey slider on left, black hole on right for OFF state */
-Switch > .switch--slider {
-    background: black;        /* Black hole on the RIGHT */
-    color: #9ca3af;          /* Darker grey slider on the LEFT */
-}
-
-Switch:focus > .switch--slider {
-    background: black;        /* Black hole on RIGHT when focused */
-    color: #6b7280;          /* Even darker grey slider on LEFT when focused */
-}
-
-Switch.-on {
-    background: #047857;  /* Exact same dark green track as OFF state */
-}
-
-Switch.-on:focus {
-    background: #047857;  /* Same dark green as OFF state (not darker) */
-}
-
-/* Flip the colors: black hole on left, bright green slider on right for ON state */
-Switch.-on > .switch--slider {
-    background: black;    /* Black hole on the left (where slider moved FROM) */
-    color: #34d399;       /* Brighter green slider on the right (current position) */
-}
-
-Switch.-on:focus > .switch--slider {
-    background: black;    /* Keep black hole on left when focused */
-    color: #22c55e;       /* Even brighter green slider on right when focused */
+LabeledSwitch > Switch.-on > .switch--slider {
+    color: #ffffff;
 }
 
 /* ====================================================================
-   BUTTON STYLING - Primary and secondary variants
+   LABELEDGROUPSWITCH WIDGET - Multiple switches grouped
    ================================================================== */
 
-Button {
-    align: left top;
-    margin: 0 1;
-    padding: 0 0;
-    height: 3;
-    min-width: 12;
-}
-
-Button.-primary {
-    background: #3b82f6;
-    color: white;
-}
-
-Button.-primary:hover {
-    background: #60a5fa;
-}
-
-Button.-secondary {
-    background: #9ca3af;
-    color: white;
-}
-
-Button.-secondary:hover {
-    background: #6b7280;
-}
-
-Button.-default {
-    background: #9ca3af;
-    color: white;
-}
-
-Button.-default:hover {
-    background: #6b7280;
-}
-
-/* ====================================================================
-   SWITCH WIDGETS - LabeledSwitch and LabeledGroupSwitch
-   ================================================================== */
-
-/* Individual LabeledSwitch - border title with centered switch */
-LabeledSwitch {
-    height: auto;
-    max-width: 30;
-    align: center middle;
-    content-align: center middle;
-    padding: 1;
-    margin: 0 0 1 0;
-    border: solid #60a5fa;
-    border-title-align: left;
-}
-
-LabeledSwitch > Switch {
-    width: auto;
-    margin: 0;
-}
-
-/* Grouped switches container */
 LabeledGroupSwitch {
     height: auto;
-    border: solid #60a5fa;
+    min-width: 14;
+    border: solid $border-default;
     border-title-align: left;
     padding: 1;
+    margin: $widget-margin;
+}
+
+LabeledGroupSwitch .switch-row {
+    height: 3;
     margin: 0 0 1 0;
+    layout: horizontal;
 }
 
-/* Individual switch rows within groups */
-SwitchRow {
-    height: auto;
-    align: left middle;
-    padding: 0 1;
+LabeledGroupSwitch .switch-row:last-child {
     margin: 0;
 }
 
-SwitchRow > Switch {
-    width: auto;
-    margin-right: 2;
+LabeledGroupSwitch .switch-widget {
+    width: 1fr;
+    height: 3;
+    margin: 0 1 0 0;
 }
 
-SwitchRow > Static {
-    width: auto;
+LabeledGroupSwitch .switch-label {
+    width: 3fr;
+    height: 3;
     content-align: left middle;
+    color: $text-label;
+}
+
+LabeledGroupSwitch Switch {
+    width: 8;
+    height: 3;
     margin: 0;
+    padding: 0 1;
+    background: $switch-off-bg;
+}
+
+LabeledGroupSwitch Switch > .switch--slider {
+    color: #064e3b;
+}
+
+LabeledGroupSwitch Switch.-on {
+    background: $switch-on-bg;
+}
+
+LabeledGroupSwitch Switch.-on > .switch--slider {
+    color: #ffffff;
 }
 
 /* ====================================================================
-   SECTION HEADERS
+   LABELEDTEXTAREA WIDGET - Multi-line text with embedded label
+   ================================================================== */
+
+LabeledTextArea {
+    width: 100%;
+    height: auto;
+    min-height: 5;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: $widget-padding;
+}
+
+LabeledTextArea:focus-within {
+    border: solid $border-focus;
+}
+
+LabeledTextArea.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledTextArea.-valid {
+    border: solid $border-valid;
+}
+
+LabeledTextArea TextArea {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: $bg-transparent;
+    padding: $input-padding;
+    color: $text-primary;
+}
+
+LabeledTextArea TextArea:focus {
+    border: none;
+}
+
+/* ====================================================================
+   LABELEDDATE WIDGET - Date input with embedded label
+   ================================================================== */
+
+LabeledDate {
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: $widget-padding;
+}
+
+LabeledDate:focus-within {
+    border: solid $border-focus;
+}
+
+LabeledDate.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledDate.-valid {
+    border: solid $border-valid;
+}
+
+LabeledDate .date-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: $bg-transparent;
+    padding: $input-padding;
+    color: $text-primary;
+}
+
+LabeledDate .date-input:focus {
+    border: none;
+}
+
+/* ====================================================================
+   LABELEDCHECKBOX WIDGET - Checkbox with embedded label
+   ================================================================== */
+
+LabeledCheckBox {
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: 0;
+    align: center middle;
+}
+
+LabeledCheckBox:focus-within {
+    border: solid $border-focus;
+}
+
+LabeledCheckBox.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledCheckBox.-valid {
+    border: solid $border-valid;
+}
+
+LabeledCheckBox Checkbox {
+    background: $bg-transparent;
+    color: white;
+    width: auto;
+    border: none;
+}
+
+LabeledCheckBox Checkbox > .toggle--button {
+    color: #064e3b;
+    background: $switch-off-bg;
+}
+
+LabeledCheckBox Checkbox.-on > .toggle--button {
+    color: white;
+    background: $switch-on-bg;
+}
+
+/* ====================================================================
+   LABELEDCHECKBOXINLINE WIDGET - Checkbox with inline label (no outer border)
+   ================================================================== */
+
+LabeledCheckBoxInline {
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: none;
+    margin: $widget-margin;
+    padding: 0;
+    background: $bg-transparent;
+}
+
+LabeledCheckBoxInline Checkbox {
+    border: solid $border-default;
+    background: $bg-transparent;
+    color: white;
+    padding: 0 1;
+}
+
+LabeledCheckBoxInline Checkbox:focus {
+    border: solid $border-focus;
+}
+
+LabeledCheckBoxInline Checkbox.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledCheckBoxInline Checkbox.-valid {
+    border: solid $border-valid;
+}
+
+LabeledCheckBoxInline Checkbox > .toggle--button {
+    color: #064e3b;
+    background: $switch-off-bg;
+}
+
+LabeledCheckBoxInline Checkbox.-on > .toggle--button {
+    color: white;
+    background: $switch-on-bg;
+}
+
+/* ====================================================================
+   LABELEDRADIOBOX WIDGET - Radio button group with embedded label
+   ================================================================== */
+
+LabeledRadioBox {
+    width: 1fr;
+    height: auto;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: 1;
+}
+
+LabeledRadioBox:focus-within {
+    border: solid $border-focus;
+}
+
+LabeledRadioBox.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledRadioBox.-valid {
+    border: solid $border-valid;
+}
+
+LabeledRadioBox RadioSet {
+    background: $bg-transparent;
+}
+
+LabeledRadioBox RadioButton {
+    background: $bg-transparent;
+    color: white;
+}
+
+LabeledRadioBox RadioButton > .toggle--button {
+    color: #064e3b;
+    background: $switch-off-bg;
+}
+
+LabeledRadioBox RadioButton.-on > .toggle--button {
+    color: white;
+    background: $switch-on-bg;
+}
+
+/* ====================================================================
+   LABELEDPASSWORD WIDGET - Password with show/hide toggle
+   ================================================================== */
+
+LabeledPassword {
+    width: 1fr;
+    height: auto;
+    min-height: 3;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: $widget-padding;
+}
+
+LabeledPassword:focus-within {
+    border: solid $border-focus;
+}
+
+LabeledPassword.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledPassword.-valid {
+    border: solid $border-valid;
+}
+
+LabeledPassword .password-container {
+    width: 100%;
+    height: auto;
+}
+
+LabeledPassword .password-field {
+    width: 1fr;
+    border: none;
+    background: $bg-transparent;
+    padding: $input-padding;
+}
+
+LabeledPassword .password-toggle {
+    width: auto;
+    min-width: 8;
+    margin-left: 1;
+}
+
+/* ====================================================================
+   SPECIALIZED INPUT WIDGETS - Extend LabeledInput styling
+   These widgets (LabeledEmail, LabeledURL, LabeledPhone, LabeledAge,
+   LabeledLocalFileName) extend LabeledInput and inherit its styles
+   ================================================================== */
+
+LabeledEmail {
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: 0 1;
+    content-align: left middle;
+    text-wrap: wrap;
+}
+
+LabeledEmail:focus {
+    border: solid $border-focus;
+}
+
+LabeledEmail.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledEmail.-valid {
+    border: solid $border-valid;
+}
+
+LabeledURL {
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: 0 1;
+    content-align: left middle;
+    text-wrap: wrap;
+}
+
+LabeledURL:focus {
+    border: solid $border-focus;
+}
+
+LabeledURL.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledURL.-valid {
+    border: solid $border-valid;
+}
+
+LabeledPhone {
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: 0 1;
+    content-align: left middle;
+    text-wrap: wrap;
+}
+
+LabeledPhone:focus {
+    border: solid $border-focus;
+}
+
+LabeledPhone.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledPhone.-valid {
+    border: solid $border-valid;
+}
+
+LabeledAge {
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: 0 1;
+    content-align: left middle;
+    text-wrap: wrap;
+}
+
+LabeledAge:focus {
+    border: solid $border-focus;
+}
+
+LabeledAge.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledAge.-valid {
+    border: solid $border-valid;
+}
+
+LabeledLocalFileName {
+    width: 1fr;
+    height: auto;
+    min-height: $widget-height;
+    border: solid $border-default;
+    border-title-align: left;
+    margin: $widget-margin;
+    padding: 0 1;
+    content-align: left middle;
+    text-wrap: wrap;
+}
+
+LabeledLocalFileName:focus {
+    border: solid $border-focus;
+}
+
+LabeledLocalFileName.-invalid {
+    border: solid $border-invalid;
+}
+
+LabeledLocalFileName.-valid {
+    border: solid $border-valid;
+}
+
+/* ====================================================================
+   SECTION HEADERS - Orange text for visual organization
    ================================================================== */
 
 .section-header {
-    color: orange;
+    color: $header-color;
+    background: $header-bg;
     text-style: bold;
-    margin: 1 0 0 0;
-    padding: 0 1;
+    margin: 2 0 1 0;
+    padding: 0;
 }
 
 /* ====================================================================
    CONTAINER LAYOUTS - Main form containers and sections
    ================================================================== */
 
-/* Instructions container - fixed at top, non-scrollable */
+Horizontal {
+    height: auto;
+    min-height: 3;
+    margin: 0 0 1 0;
+    align: left middle;
+}
+
 #instructions-container {
     width: 80%;
     height: auto;
-    border: heavy #60a5fa;
+    border: heavy $border-default;
     margin: 1;
     padding: 1;
     dock: top;
 }
 
-/* Main container styling - flexible for both demos */
 #main-container {
     width: 80%;
     height: 100%;
-    border: heavy #60a5fa;
+    border: heavy $border-default;
     margin: 0;
     padding: 0 1 0 1;
 }
 
-/* Form section layout - with scrolling support */
 #form-section {
-	overflow-y: auto;  /* Allow scrolling if content exceeds height */
+    overflow-y: auto;
 }
 
-/* Button section layout - docked to bottom */
 #button-section {
-    dock: bottom;
-    max-height: 5;
-	align-horizontal: center;
-	margin: 0;
-	padding: 0;
-#    background: dodgerblue;
-#    background: transparent;
-    background: #60a5fa;
-    border-top: heavy #60a5fa;
+    height: 3;
+    layout: horizontal;
+    align: center middle;
+    margin: 1 0 0 0;
 }
+
+/* ====================================================================
+   BUTTON STYLING - Primary and secondary button styles
+   ================================================================== */
+
+Button {
+    margin: 0 1;
+    min-width: 16;
+}
+
+Button.primary {
+    background: $bg-primary;
+    border-top: heavy $bg-primary;
+}
+
+Button.-active {
+    background: $bg-primary;
+    border-top: heavy $bg-primary;
+}
+
+/* ====================================================================
+   CUSTOMIZATION EXAMPLES
+   ================================================================== */
+
+/*
+EXAMPLE 1: Magenta Read-Only Borders
+To make all read-only widgets have magenta borders, change:
+    $border-readonly: #d1d5db;  →  $border-readonly: magenta;
+
+EXAMPLE 2: Purple Theme
+For a purple theme, change:
+    $border-default: #60a5fa;  →  $border-default: #a855f7;
+    $border-focus: #60a5fa;    →  $border-focus: #a855f7;
+    $bg-primary: #60a5fa;      →  $bg-primary: #a855f7;
+
+EXAMPLE 3: Red Invalid State with Warning Orange
+    $border-invalid: #ef4444;  →  $border-invalid: #ff6600;
+
+EXAMPLE 4: Dark Switch Colors
+    $switch-off-bg: #6b7280;   →  $switch-off-bg: #1f2937;
+    $switch-on-bg: #10b981;    →  $switch-on-bg: #3b82f6;
+
+Just change the variables at the top and everything updates automatically!
+*/

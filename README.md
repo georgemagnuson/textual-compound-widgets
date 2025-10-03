@@ -1,19 +1,21 @@
 # Textual Learning - Phase 2: Compound Widgets
 
-**Created:** 2025-09-24  
-**Author:** George Magnuson  
+**Created:** 2025-09-24
+**Updated:** 2025-10-03
+**Author:** George Magnuson
 **Framework:** Textual (Python TUI Framework)
 
-A comprehensive library of reusable compound widgets for Textual applications, featuring embedded label design, modular validation system, and professional styling.
+A comprehensive library of 17+ reusable compound widgets for Textual applications, featuring embedded label design, modular validation system, content sanitization, and professional styling.
 
 ## 🎯 Project Overview
 
 This project demonstrates advanced Textual widget development with:
 
-- **5 Compound Widgets** with consistent embedded label design
-- **Modular Validation System** with 6 specialized validators  
+- **17+ Compound Widgets** with consistent embedded label design
+- **Modular Validation System** with specialized validators
+- **Content Sanitization** for security against malicious input
 - **Professional Styling** with unified TCSS theming
-- **3 Demo Applications** showcasing different use cases
+- **Multiple Demo Applications** showcasing different use cases
 - **Real-time Validation** with visual feedback states
 
 ## 📁 Project Structure
@@ -44,16 +46,38 @@ phase2-compound-widgets/
 
 ## 🎨 Widget Library
 
-### Core Compound Widgets
+### Basic Input Widgets
 
 | Widget | Purpose | Key Features |
 |--------|---------|--------------|
-| **LabeledInput** | Text input fields | Border title label, validation states, placeholder support |
+| **LabeledInput** | Text input fields | Border title label, validation states, auto-sanitization |
 | **LabeledSelect** | Dropdown selection | Embedded prompt, custom options, required field support |
-| **LabeledSwitch** | Boolean toggles | Individual switches with border titles |
-| **LabeledGroupSwitch** | Multiple switches | Grouped layout, switch-left/label-right design |
-| **LabeledTextArea** | Multi-line text | Auto-expanding height, embedded label |
+| **LabeledTextArea** | Multi-line text | Auto-expanding height, embedded label, sanitization |
 | **LabeledReadOnly** | Display fields | Auto-expanding for multi-line content |
+| **LabeledReadOnlyArea** | Scrollable read-only | Min/max height, scrolling support |
+| **LabeledDate** | Date input | YYYY-MM-DD format, validation |
+
+### Boolean/Selection Widgets
+
+| Widget | Purpose | Key Features |
+|--------|---------|--------------|
+| **LabeledCheckBoxInline** | Checkbox with inline label | Compact design, no outer border, validation colors |
+| **LabeledSwitch** | Boolean toggle switch | Border title, ON/OFF slider, validation states |
+| **LabeledGroupSwitch** | Multiple switches | Grouped layout, switch-left/label-right design |
+| **LabeledRadioBox** | Radio button group | Single selection, embedded label, validation |
+
+**Note:** LabeledCheckBoxInline provides a more compact alternative to LabeledSwitch for boolean inputs.
+
+### Specialized Input Widgets
+
+| Widget | Purpose | Key Features |
+|--------|---------|--------------|
+| **LabeledEmail** | Email input | Format validation, domain checking, sanitization |
+| **LabeledPassword** | Password input | Show/hide toggle, strength validation |
+| **LabeledURL** | URL input | Protocol validation, domain checking |
+| **LabeledPhone** | Phone number | US/International format validation |
+| **LabeledAge** | Age input | Range validation, COPPA compliance (13-120) |
+| **LabeledLocalFileName** | File path | File existence checking, path validation |
 
 ### Design Philosophy
 
@@ -144,7 +168,10 @@ python 03-complete-widget-demo.py
 
 ### Widget Integration
 ```python
-from components import LabeledInput, LabeledSelect, LabeledSwitch
+from components import (
+    LabeledInput, LabeledSelect, LabeledCheckBoxInline,
+    LabeledEmail, LabeledPassword
+)
 
 # Create widgets with embedded labels
 name_input = LabeledInput(
@@ -153,10 +180,21 @@ name_input = LabeledInput(
     id="name"
 )
 
-# Apply validation
-from validation import validate_name
-name_input.set_custom_validator(validate_name)
-name_input.set_required(True)
+# Specialized input with built-in validation
+email_input = LabeledEmail(
+    label="Email Address",
+    placeholder="user@example.com",
+    required=True,
+    id="email"
+)
+
+# Compact checkbox (alternative to LabeledSwitch)
+terms_checkbox = LabeledCheckBoxInline(
+    label="I accept the Terms and Conditions",
+    value=False,
+    required=True,
+    id="terms"
+)
 ```
 
 ## 🏗️ Architecture Highlights

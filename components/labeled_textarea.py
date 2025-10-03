@@ -31,6 +31,7 @@ from textual.containers import Container
 from textual.reactive import reactive
 from textual import on
 from textual.message import Message
+from .sanitizer import sanitize_for_textarea_widget
 
 class LabeledTextArea(Container):
     """
@@ -44,28 +45,7 @@ class LabeledTextArea(Container):
     label = reactive("")
     value = reactive("")
     required = reactive(False)
-    
-    # Consistent styling with other labeled components
-    DEFAULT_CSS = """
-    LabeledTextArea {
-        height: 5;              /* Height for ~2-3 input lines as requested */
-        margin: 1 0;
-        padding: 0;
-        border: solid #60a5fa;  /* Blue neutral state matching LabeledInput */
-    }
-    
-    LabeledTextArea:focus-within {
-        border: solid #3b82f6;  /* Darker blue when focused */
-    }
-    
-    LabeledTextArea.-valid {
-        border: solid #34d399 !important;  /* Green for valid state */
-    }
-    
-    LabeledTextArea.-invalid {
-        border: solid #f87171 !important;  /* Red for invalid state */
-    }
-    """    
+
     def __init__(
         self,
         label: str = "",
@@ -167,13 +147,33 @@ class LabeledTextArea(Container):
         """Set the textarea content."""
         self.value = str(value)
     
-    def get_value(self) -> str:
-        """Get the current textarea content."""
+    def get_value(self, sanitized: bool = True) -> str:
+        """
+        Get the current textarea content with optional automatic sanitization.
+
+        Args:
+            sanitized: If True (default), sanitize the value to remove dangerous characters.
+                      If False, return the raw value.
+
+        Returns:
+            The textarea content, sanitized by default for security.
+
+        Example:
+            # Get sanitized value (recommended)
+            clean_value = widget.get_value()
+
+            # Get raw value if needed
+            raw_value = widget.get_value(sanitized=False)
+        """
         try:
             textarea = self.query_one("#textarea", TextArea)
-            return textarea.text
+            raw_value = textarea.text
         except:
-            return str(self.value)
+            raw_value = str(self.value)
+
+        if sanitized:
+            return sanitize_for_textarea_widget(raw_value)
+        return raw_value
     
     def focus_textarea(self) -> None:
         """Focus the textarea widget."""

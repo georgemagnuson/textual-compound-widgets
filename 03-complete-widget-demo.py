@@ -42,12 +42,14 @@ from components import (
     LabeledSelect, 
     LabeledSwitch,
     LabeledTextArea,
-    LabeledReadOnly
+    LabeledReadOnly,
+    LabeledDate
 )
 
 # Import validation modules
-from validation import validate_email, validate_name
+from validation import validate_email, validate_name, validate_date
 from validation.validate_age import validate_service_age
+from validation.validate_date import validate_birth_date
 
 
 class CompleteWidgetDemo(App):
@@ -106,6 +108,12 @@ class CompleteWidgetDemo(App):
                     placeholder="Enter age", 
                     type="integer",
                     id="age"
+                )
+                yield LabeledDate(
+                    label="Birth Date",
+                    placeholder="YYYY-MM-DD",
+                    required=True,
+                    id="birthdate"
                 )
                 
                 # Section 2: Selection fields
@@ -217,11 +225,17 @@ class CompleteWidgetDemo(App):
             is_valid, error = validate_service_age(value)
             return is_valid, error
         
+        # Birth date validation
+        def birthdate_validator(value: str):
+            is_valid, error = validate_birth_date(value)
+            return is_valid, error
+        
         # Apply validators to input fields
         try:
             self.query_one("#name", LabeledInput).set_custom_validator(name_validator)
             self.query_one("#email", LabeledInput).set_custom_validator(email_validator)  
             self.query_one("#age", LabeledInput).set_custom_validator(age_validator)
+            self.query_one("#birthdate", LabeledDate).set_custom_validator(birthdate_validator)
         except Exception as e:
             # Handle case where widgets aren't found yet
             pass
@@ -231,6 +245,7 @@ class CompleteWidgetDemo(App):
             self.query_one("#name", LabeledInput).set_required(True)
             self.query_one("#email", LabeledInput).set_required(True)
             self.query_one("#age", LabeledInput).set_required(True)
+            self.query_one("#birthdate", LabeledDate).set_required(True)
             self.query_one("#country", LabeledSelect).set_required(True)
             self.query_one("#experience", LabeledSelect).set_required(True)
             self.query_one("#description", LabeledTextArea).set_required(True)
@@ -253,6 +268,7 @@ class CompleteWidgetDemo(App):
         self.query_one("#name", LabeledInput).value = ""
         self.query_one("#email", LabeledInput).value = ""
         self.query_one("#age", LabeledInput).value = ""
+        self.query_one("#birthdate", LabeledDate).clear()
         
         # Reset selects  
         self.query_one("#country", LabeledSelect).value = ""
@@ -300,6 +316,14 @@ class CompleteWidgetDemo(App):
         else:
             validation_results.append(f"❌ Age: {error}")
         
+        # Validate birth date field using modular validator
+        birthdate_value = self.query_one("#birthdate", LabeledDate).value
+        is_valid, error = validate_birth_date(birthdate_value)
+        if is_valid:
+            validation_results.append("✅ Birth Date is valid")
+        else:
+            validation_results.append(f"❌ Birth Date: {error}")
+        
         # Validate required selects (basic validation)
         country_value = self.query_one("#country", LabeledSelect).value
         if not country_value:
@@ -344,6 +368,7 @@ class CompleteWidgetDemo(App):
         self.query_one("#name", LabeledInput).value = ""
         self.query_one("#email", LabeledInput).value = ""
         self.query_one("#age", LabeledInput).value = ""
+        self.query_one("#birthdate", LabeledDate).clear()
         
         # Clear selects
         self.query_one("#country", LabeledSelect).value = ""
