@@ -53,7 +53,7 @@ class LabeledSelect(Select[SelectType], Generic[SelectType]):
         options: Iterable[tuple[RenderableType, SelectType]] | None = None,
         prompt: str = "Select...",
         allow_blank: bool = True,
-        value=Select.BLANK,
+        value=Select.NULL,
         name: str | None = None,
         id: str | None = None,
         classes: str | None = None,
@@ -66,7 +66,7 @@ class LabeledSelect(Select[SelectType], Generic[SelectType]):
             label: The text to display in the border title
             options: Iterable of (display, value) tuples for dropdown options
             prompt: Text to show when no selection is made
-            allow_blank: Whether to allow no selection (Select.BLANK)
+            allow_blank: Whether to allow no selection (Select.NULL)
             value: Initial selected value
             name: Name of the widget
             id: ID of the widget  
@@ -93,7 +93,7 @@ class LabeledSelect(Select[SelectType], Generic[SelectType]):
         values: Iterable[str],
         prompt: str = "Select...",
         allow_blank: bool = True,
-        value=Select.BLANK,
+        value=Select.NULL,
         name: str | None = None,
         id: str | None = None,
         classes: str | None = None,
