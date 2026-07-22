@@ -216,10 +216,10 @@ class LabeledDate(Widget):
             self.input_widget.value = ""
         self._validate_and_update()
     
-    def focus(self) -> None:
+    def focus(self, scroll_visible: bool = True) -> None:
         """Focus the date input."""
         if hasattr(self, 'input_widget'):
-            self.input_widget.focus()
+            self.input_widget.focus(scroll_visible)
     
     def watch_value(self, value: str) -> None:
         """React to value changes."""

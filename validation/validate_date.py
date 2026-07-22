@@ -342,9 +342,11 @@ def calculate_age(birth_date_input: str) -> Optional[int]:
     
     today = date.today()
     age = today.year - parsed_date.year
-    
-    # Adjust if birthday hasn't occurred this year
-    if today < date(today.year, parsed_date.month, parsed_date.day):
+
+    # Adjust if birthday hasn't occurred this year. Compare (month, day)
+    # tuples directly rather than constructing date(today.year, ...), which
+    # raises ValueError for a Feb 29 birth date in a non-leap current year.
+    if (today.month, today.day) < (parsed_date.month, parsed_date.day):
         age -= 1
-    
+
     return age

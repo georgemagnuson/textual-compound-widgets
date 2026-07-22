@@ -124,7 +124,11 @@ class LabeledInput(Input):
     def watch_label(self, new_label: str) -> None:
         """Update the border title when the label changes."""
         self.border_title = new_label
-    
+
+    def validate_value(self, value: str) -> str:
+        """Sanitize the value on every write, not just when get_value() is called."""
+        return sanitize_for_input_widget(value)
+
     def is_showing_placeholder(self) -> bool:
         """
         Check if the input is currently showing placeholder text vs actual user input.
@@ -197,11 +201,7 @@ class LabeledInput(Input):
         # FIXED: Use component classes to detect actual user content vs placeholder
         has_actual_content = self.has_actual_user_content()
         is_truly_empty = not has_actual_content
-        
-        # Debug: Let's see what's happening with each field  
-        classes = [cls for cls in self.classes if "input" in cls]  # Get all input-related classes
-        print(f"Field {self.id}: value='{self.value}', placeholder='{self.placeholder}', is_showing_placeholder={self.is_showing_placeholder()}, has_actual_content={has_actual_content}, required={self._is_required}, classes={classes}")
-        
+
         if is_truly_empty and self._is_required:
             # Empty required field = invalid
             self.set_error_message("This field is required")

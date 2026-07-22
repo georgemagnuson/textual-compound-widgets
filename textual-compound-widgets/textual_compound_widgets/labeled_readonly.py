@@ -27,6 +27,7 @@ USAGE:
 from textual.widgets import Static
 from textual.containers import Container
 from textual.reactive import reactive
+from textual.css.query import NoMatches
 from .sanitizer import sanitize_for_readonly_widget
 
 
@@ -80,21 +81,21 @@ class LabeledReadOnly(Container):
     def compose(self):
         """Create the read-only content display."""
         yield Static(
-            str(self.value), 
+            sanitize_for_readonly_widget(str(self.value)),
             classes="readonly-content",
             id="content"
         )
-    
+
     def watch_label(self, new_label: str) -> None:
         """Update the border title when label changes."""
         self.border_title = new_label if new_label else ""
-    
+
     def watch_value(self, new_value: str) -> None:
         """Update the displayed value when it changes."""
         try:
             content_widget = self.query_one("#content", Static)
-            content_widget.update(str(new_value))
-        except:
+            content_widget.update(sanitize_for_readonly_widget(str(new_value)))
+        except NoMatches:
             pass  # Widget not mounted yet
     
     def set_value(self, value: str) -> None:

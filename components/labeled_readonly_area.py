@@ -30,6 +30,7 @@ USAGE:
 from textual.widgets import Static
 from textual.containers import VerticalScroll
 from textual.reactive import reactive
+from textual.css.query import NoMatches
 from .sanitizer import sanitize_for_readonly_area_widget
 
 
@@ -94,7 +95,7 @@ class LabeledReadOnlyArea(VerticalScroll):
     def compose(self):
         """Create the read-only content display."""
         yield Static(
-            str(self.value),
+            sanitize_for_readonly_area_widget(str(self.value)),
             classes="readonly-area-content",
             id="content"
         )
@@ -107,8 +108,8 @@ class LabeledReadOnlyArea(VerticalScroll):
         """Update the displayed value when it changes."""
         try:
             content_widget = self.query_one("#content", Static)
-            content_widget.update(str(new_value))
-        except:
+            content_widget.update(sanitize_for_readonly_area_widget(str(new_value)))
+        except NoMatches:
             pass  # Widget not mounted yet
 
     def watch_min_height(self, new_min_height: int) -> None:

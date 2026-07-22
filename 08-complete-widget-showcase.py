@@ -38,7 +38,7 @@ from components import (
     LabeledTextArea,
     LabeledDate,
     # Selection widgets
-    LabeledCheckBox,
+    LabeledCheckBoxInline,
     LabeledRadioBox,
     # Specialized input widgets
     LabeledEmail,
@@ -141,7 +141,7 @@ class CompleteWidgetShowcaseApp(App):
 
             # Row 1: CheckBox and RadioBox
             with Horizontal():
-                yield LabeledCheckBox(
+                yield LabeledCheckBoxInline(
                     label="Accept Terms & Conditions",
                     value=False,
                     required=True,
@@ -330,7 +330,7 @@ class CompleteWidgetShowcaseApp(App):
 
         # Selection Widgets
         output_lines.append("Selection Widgets:")
-        output_lines.append(f"  • Accept Terms: {self.query_one('#accept-terms', LabeledCheckBox).get_value()}")
+        output_lines.append(f"  • Accept Terms: {self.query_one('#accept-terms', LabeledCheckBoxInline).get_value()}")
         output_lines.append(f"  • Subscription: {self.query_one('#subscription-plan', LabeledRadioBox).get_value()}")
         output_lines.append("")
 
@@ -406,7 +406,7 @@ class CompleteWidgetShowcaseApp(App):
         # Validate required fields
         required_fields = [
             ("#birth-date", LabeledDate),
-            ("#accept-terms", LabeledCheckBox),
+            ("#accept-terms", LabeledCheckBoxInline),
             ("#email", LabeledEmail),
             ("#phone", LabeledPhone),
             ("#age", LabeledAge),
@@ -442,7 +442,7 @@ class CompleteWidgetShowcaseApp(App):
         self.query_one("#birth-date", LabeledDate).clear()
 
         # Reset checkbox
-        self.query_one("#accept-terms", LabeledCheckBox).uncheck()
+        self.query_one("#accept-terms", LabeledCheckBoxInline).uncheck()
 
         # Clear validation states
         for widget_id in ["#email", "#phone", "#age", "#password", "#birth-date"]:

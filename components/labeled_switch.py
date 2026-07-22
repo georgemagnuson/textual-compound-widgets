@@ -38,6 +38,7 @@ from textual.widgets import Switch, Static
 from textual.containers import Horizontal, Vertical
 from textual.reactive import reactive
 from textual import on
+from textual.css.query import NoMatches
 from textual.message import Message
 from typing import List, Tuple, Optional
 
@@ -108,7 +109,15 @@ class LabeledSwitch(Horizontal):
                 switch.value = new_value
         except:
             pass
-    
+
+    def get_value(self) -> bool:
+        """Get the current switch value."""
+        return self.value
+
+    def set_value(self, value: bool) -> None:
+        """Set the switch value."""
+        self.value = value
+
     @on(Switch.Changed)
     def _on_switch_changed(self, event: Switch.Changed) -> None:
         """Handle switch value changes."""
@@ -138,15 +147,19 @@ class SwitchRow(Horizontal):
         self.label = label
         self.value = value
         self.switch_id = switch_id or f"switch-{id(self)}"
-    
+        # The inner Switch needs its own id distinct from this row's id
+        # (the row itself is mounted with id=switch_id), otherwise
+        # query_one(f"#{switch_id}") is ambiguous between the row and its child.
+        self._control_id = f"{self.switch_id}-control"
+
     def compose(self):
         """Create switch on left, label on right."""
-        yield Switch(value=self.value, id=self.switch_id)
+        yield Switch(value=self.value, id=self._control_id)
         yield Static(self.label, id="label")
-    
+
     def on_mount(self) -> None:
         """Set up switch value."""
-        switch = self.query_one(f"#{self.switch_id}", Switch)
+        switch = self.query_one(f"#{self._control_id}", Switch)
         switch.value = self.value
 
 
@@ -215,17 +228,17 @@ class LabeledGroupSwitch(Vertical):
     def get_switch_value(self, switch_id: str) -> bool:
         """Get the value of a specific switch."""
         try:
-            switch = self.query_one(f"#{switch_id}", Switch)
+            switch = self.query_one(f"#{switch_id}-control", Switch)
             return switch.value
-        except:
+        except NoMatches:
             return False
-    
+
     def set_switch_value(self, switch_id: str, value: bool) -> None:
         """Set the value of a specific switch."""
         try:
-            switch = self.query_one(f"#{switch_id}", Switch)
+            switch = self.query_one(f"#{switch_id}-control", Switch)
             switch.value = value
-        except:
+        except NoMatches:
             pass
     
     def get_all_values(self) -> dict:
