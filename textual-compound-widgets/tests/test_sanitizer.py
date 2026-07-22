@@ -65,15 +65,9 @@ class TestSanitizeDisplay:
         result = sanitize_display("Line1\nLine2", allow_newlines=False)
         assert "\n" not in result
 
-    def test_allow_tabs_true_does_not_actually_preserve_tabs(self):
-        # KNOWN ISSUE (not one of the 8 previously-fixed bugs): sanitize_display's
-        # allow_tabs=True is honored by remove_control_characters(), but the
-        # subsequent remove_non_printable() pass strips '\t' anyway (it only has
-        # a preserve_newlines flag, no equivalent for tabs) - so tabs are removed
-        # even when the caller explicitly asked to allow them. This test documents
-        # the CURRENT behavior rather than the documented/intended behavior.
+    def test_allow_tabs_true_preserves_tabs(self):
         result = sanitize_display("A\tB", allow_tabs=True)
-        assert result == "AB"
+        assert result == "A\tB"
 
     def test_allow_tabs_false_strips_tabs(self):
         result = sanitize_display("A\tB", allow_tabs=False)
@@ -130,6 +124,15 @@ class TestRemoveNonPrintable:
     def test_no_preserve_newlines_removes_control(self):
         # \n is category Cc, so without preserve flag it is removed
         result = remove_non_printable("A\nB", preserve_newlines=False)
+        assert result == "AB"
+
+    def test_preserve_tabs_flag(self):
+        result = remove_non_printable("A\tB", preserve_tabs=True)
+        assert result == "A\tB"
+
+    def test_no_preserve_tabs_removes_control(self):
+        # \t is category Cc, so without preserve flag it is removed
+        result = remove_non_printable("A\tB", preserve_tabs=False)
         assert result == "AB"
 
 

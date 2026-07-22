@@ -131,6 +131,34 @@ class TestCustomValidator:
             assert widget.is_valid() is True
 
 
+class TestPlaceholderDetection:
+    @pytest.mark.asyncio
+    async def test_empty_value_is_showing_placeholder(self):
+        widget = LabeledInput(label="Email", placeholder="user@example.com")
+        app = make_app(widget)
+        async with app.run_test() as pilot:
+            await pilot.pause()
+            assert widget.is_showing_placeholder() is True
+            assert widget.has_actual_user_content() is False
+
+    @pytest.mark.asyncio
+    async def test_value_matching_placeholder_text_is_real_content_regression(self):
+        """Regression: a value that happens to exactly match the placeholder
+        text (e.g. the user actually types "user@example.com" into a field
+        whose placeholder is that literal string) must be treated as real
+        user content, not as "still showing the placeholder"."""
+        widget = LabeledInput(label="Email", placeholder="user@example.com")
+        widget.set_required(True)
+        app = make_app(widget)
+        async with app.run_test() as pilot:
+            await pilot.pause()
+            widget.value = "user@example.com"
+            await pilot.pause()
+            assert widget.is_showing_placeholder() is False
+            assert widget.has_actual_user_content() is True
+            assert widget.is_valid() is True
+
+
 class TestGetValueSanitization:
     @pytest.mark.asyncio
     async def test_get_value_sanitized_default(self):

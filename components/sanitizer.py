@@ -109,7 +109,7 @@ def sanitize_display(
     )
 
     # Remove non-printable characters
-    text = remove_non_printable(text, preserve_newlines=allow_newlines)
+    text = remove_non_printable(text, preserve_newlines=allow_newlines, preserve_tabs=allow_tabs)
 
     # Enforce max length if specified
     if max_length and len(text) > max_length:
@@ -186,7 +186,7 @@ def remove_control_characters(
     return ''.join(result)
 
 
-def remove_non_printable(text: str, preserve_newlines: bool = False) -> str:
+def remove_non_printable(text: str, preserve_newlines: bool = False, preserve_tabs: bool = False) -> str:
     """
     Remove non-printable Unicode characters.
 
@@ -198,6 +198,7 @@ def remove_non_printable(text: str, preserve_newlines: bool = False) -> str:
     Args:
         text: Text to process
         preserve_newlines: Keep \\n characters
+        preserve_tabs: Keep \\t characters
 
     Returns:
         Text with non-printable characters removed
@@ -208,8 +209,11 @@ def remove_non_printable(text: str, preserve_newlines: bool = False) -> str:
     """
     result = []
     for char in text:
-        # Preserve newlines if requested
+        # Preserve newlines/tabs if requested
         if preserve_newlines and char == '\n':
+            result.append(char)
+            continue
+        if preserve_tabs and char == '\t':
             result.append(char)
             continue
 

@@ -132,39 +132,35 @@ class LabeledInput(Input):
     def is_showing_placeholder(self) -> bool:
         """
         Check if the input is currently showing placeholder text vs actual user input.
-        
+
         Uses multiple detection methods for reliability:
         1. Component classes (if available)
         2. Value comparison fallback
-        3. Focus/interaction tracking
+
+        Note: deliberately does NOT treat a value that merely matches the
+        placeholder text as "showing placeholder" - a user who actually
+        types the same text as the placeholder (e.g. typing
+        "user@example.com" into a field whose placeholder is that exact
+        string) has entered real content and should be validated as such.
         """
         # Method 1: Check component classes (primary)
         if self.has_class("input--placeholder"):
             return True
-            
+
         # Method 2: Value comparison fallback (more reliable)
-        # If field is empty or contains only placeholder text
+        # If field is empty, it's showing the placeholder
         if not self.value.strip():
             return True
-            
-        # Method 3: Check if value exactly matches placeholder
-        if self.value.strip() == self.placeholder.strip():
-            return True
-            
+
         return False
-    
+
     def has_actual_user_content(self) -> bool:
         """
         Check if field has actual user content (not placeholder text).
-        
+
         Returns True if user has entered content, False if empty or showing placeholder.
         """
-        # If showing placeholder, definitely no user content
-        if self.is_showing_placeholder():
-            return False
-            
-        # If has non-empty value that's different from placeholder, it's user content
-        return bool(self.value.strip()) and self.value.strip() != self.placeholder.strip()
+        return not self.is_showing_placeholder()
     
     def on_focus(self) -> None:
         """Track when user enters this field."""
