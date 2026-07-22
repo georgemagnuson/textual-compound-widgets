@@ -51,10 +51,10 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, Vertical
-from textual.widgets import Button, Header, Footer, Static
+from textual.widgets import Button, Header, Footer, Static, Switch
 from textual import on
 
-from components import LabeledInput, LabeledSelect, LabeledSwitch, LabeledGroupSwitch
+from components import LabeledInput, LabeledSelect, LabeledSwitch, LabeledGroupSwitch, SwitchRow
 
 
 class MixedFormDemo(App):
@@ -188,10 +188,6 @@ class MixedFormDemo(App):
         main_container.border_subtitle = "Complete all fields to continue"
         main_container.styles.border_title_align = "center"
         
-        # Add border title to the email notifications switch
-        email_notifications = self.query_one("#email-notifications", LabeledSwitch)
-        email_notifications.set_border_style("Preferences")
-        
         # Mark all form fields as required for blur validation
         self.query_one("#full-name", LabeledInput).set_required(True)
         self.query_one("#email", LabeledInput).set_required(True)
@@ -237,7 +233,6 @@ class MixedFormDemo(App):
         experience = self.query_one("#experience", LabeledSelect)
         age = self.query_one("#age", LabeledInput)
         language = self.query_one("#language", LabeledSelect)
-        email_notifications = self.query_one("#email-notifications", LabeledSwitch)
         output = self.query_one("#output", Static)
         
         # Clear previous status messages for labeled components
@@ -311,8 +306,9 @@ class MixedFormDemo(App):
             select_widget.clear_status()
         
         # Reset switch to default value
-        email_notifications = self.query_one("#email-notifications", LabeledSwitch)
+        email_notifications = self.query_one("#email-notifications", SwitchRow)
         email_notifications.value = True
+        email_notifications.query_one(Switch).value = True
             
         # Clear any output messages
         output = self.query_one("#output", Static)

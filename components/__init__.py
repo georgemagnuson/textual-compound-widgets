@@ -42,7 +42,7 @@ All input widgets support automatic sanitization via get_value() method by defau
 
 from .labeled_input import LabeledInput
 from .labeled_select import LabeledSelect
-from .labeled_switch import LabeledSwitch, LabeledGroupSwitch
+from .labeled_switch import LabeledSwitch, LabeledGroupSwitch, SwitchRow
 from .labeled_textarea import LabeledTextArea
 from .labeled_readonly import LabeledReadOnly
 from .labeled_readonly_area import LabeledReadOnlyArea
@@ -65,6 +65,7 @@ __all__ = [
     "LabeledSelect",
     "LabeledSwitch",
     "LabeledGroupSwitch",
+    "SwitchRow",
     "LabeledTextArea",
     "LabeledReadOnly",
     "LabeledReadOnlyArea",
